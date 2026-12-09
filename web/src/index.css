@@ -1324,6 +1324,32 @@ body {
   background: var(--f1-red-dark);
 }
 
+/* === RACE CENTER STAT SOURCES === */
+.stat-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.stat-source-card {
+  background: var(--f1-surface);
+  border: 1px solid var(--f1-border);
+  border-top: 4px solid var(--f1-red);
+  border-radius: 0 14px 8px 8px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.stat-source-card.verified {
+  border-top-color: var(--f1-green);
+}
+
+.stat-source-card.pending {
+  border-top-color: var(--f1-muted);
+}
+
 /* === FOOTER === */
 .f1-footer {
   background: var(--f1-black);

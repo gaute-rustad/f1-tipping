@@ -43,8 +43,12 @@ export interface RoundActuals {
   circuit: string;
   countryCode: string;
   date: string;
+  pole?: string;
+  poleTeam?: string;
   winner: string;
   winnerTeam: string;
+  sprintWinner?: string;
+  sprintWinnerTeam?: string;
   /** Map from questionId -> { status, value } */
   results: Record<
     string,
@@ -54,6 +58,38 @@ export interface RoundActuals {
       note?: string;
     }
   >;
+}
+
+export interface WdcStandingRow {
+  pos: number;
+  driver: string;
+  team: string;
+  points: number;
+  wins?: number;
+  poles?: number;
+}
+
+export interface WccStandingRow {
+  pos: number;
+  team: string;
+  points: number;
+  wins?: number;
+}
+
+export interface StatSourceCard {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+  source: string;
+  status: 'verified' | 'pending';
+}
+
+export interface RaceCenterData {
+  dataNote: string;
+  wdcStandings: WdcStandingRow[];
+  wccStandings: WccStandingRow[];
+  statSources: StatSourceCard[];
 }
 
 export interface SeasonData {
@@ -66,6 +102,7 @@ export interface SeasonData {
   categories: string[];
   questions: Question[];
   rounds: RoundActuals[];
+  raceCenter?: RaceCenterData;
 }
 
 export interface QuestionScoreDetail {

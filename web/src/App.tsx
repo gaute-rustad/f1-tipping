@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Database,
   Flag,
   Lock,
   Pause,
@@ -17,8 +18,9 @@ import { StandingsView } from './components/StandingsView';
 import { PredictionsView } from './components/PredictionsView';
 import { PlayerSheetView } from './components/PlayerSheetView';
 import { PreSeasonView } from './components/PreSeasonView';
+import { RaceCenterView } from './components/RaceCenterView';
 
-type Tab = 'standings' | 'predictions' | 'sheets' | 'submit2027';
+type Tab = 'standings' | 'predictions' | 'racecenter' | 'sheets' | 'submit2027';
 
 export function App() {
   const [seasonYear, setSeasonYear] = useState<2024 | 2025 | 2026>(2026);
@@ -113,7 +115,7 @@ export function App() {
                 onClick={() => handleSelectSeason(yr)}
               >
                 {yr}
-                {yr === 2026 && <span className="season-pill-tag">LIVE</span>}
+                {yr === 2026 && <span className="season-pill-tag">FINAL</span>}
               </button>
             ))}
           </div>
@@ -150,6 +152,14 @@ export function App() {
             >
               <ClipboardList size={16} />
               Predictions
+            </button>
+            <button
+              type="button"
+              className={`f1-nav-btn ${activeTab === 'racecenter' ? 'active' : ''}`}
+              onClick={() => setActiveTab('racecenter')}
+            >
+              <Database size={16} />
+              Race Center
             </button>
             <button
               type="button"
@@ -276,6 +286,17 @@ export function App() {
             season={season}
             selectedRoundIndex={safeRoundIdx}
             standings={standings}
+          />
+        )}
+
+        {activeTab === 'racecenter' && (
+          <RaceCenterView
+            season={season}
+            selectedRoundIndex={safeRoundIdx}
+            onSelectRound={(idx) => {
+              setIsPlaying(false);
+              setSelectedRoundIndex(idx);
+            }}
           />
         )}
 

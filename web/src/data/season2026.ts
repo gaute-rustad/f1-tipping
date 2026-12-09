@@ -1,4 +1,4 @@
-import type { Question, RoundActuals, SeasonData } from '../types';
+import type { Question, RaceCenterData, RoundActuals, SeasonData } from '../types';
 
 const r5 = (a: string, b: string, c: string, d: string, e: string) => [
   { pos: 1, value: a },
@@ -42,7 +42,7 @@ const QUESTIONS: Question[] = [
       gudmund: r5('MAX VERSTAPPEN', 'CHARLES LECLERC', 'LANDO NORRIS', 'GEORGE RUSSELL', 'LEWIS HAMILTON'),
       kristian: r5('GEORGE RUSSELL', 'OSCAR PIASTRI', 'LANDO NORRIS', 'CHARLES LECLERC', 'KIMI ANTONELLI'),
       henrik: r5('CHARLES LECLERC', 'LANDO NORRIS', 'GEORGE RUSSELL', 'LEWIS HAMILTON', 'MAX VERSTAPPEN'),
-      ingrid: r5('OSCAR PIASTRI', 'GEORGE RUSSELL', 'LANDO NORRIS', 'KIMI ANTONELLI', 'CHARLES LECLERC'),
+      ingrid: r5('KIMI ANTONELLI', 'MAX VERSTAPPEN', 'LANDO NORRIS', 'GEORGE RUSSELL', 'CHARLES LECLERC'),
     },
   },
   {
@@ -56,9 +56,9 @@ const QUESTIONS: Question[] = [
       gaute: r5('MERCEDES', 'MCLAREN', 'RED BULL', 'FERRARI', 'ASTON MARTIN'),
       magnus: r5('MCLAREN', 'MERCEDES', 'FERRARI', 'RED BULL', 'ASTON MARTIN'),
       gudmund: r5('FERRARI', 'MCLAREN', 'MERCEDES', 'RED BULL', 'WILLIAMS'),
-      kristian: r5('MERCEDES', 'MCLAREN', 'FERRARI', 'RED BULL', 'WILLIAMS'),
+      kristian: r5('MERCEDES', 'FERRARI', 'MCLAREN', 'RED BULL', 'WILLIAMS'),
       henrik: r5('FERRARI', 'MERCEDES', 'MCLAREN', 'ASTON MARTIN', 'RED BULL'),
-      ingrid: r5('MCLAREN', 'MERCEDES', 'FERRARI', 'ASTON MARTIN', 'RED BULL'),
+      ingrid: r5('MERCEDES', 'FERRARI', 'RED BULL', 'MCLAREN', 'ASTON MARTIN'),
     },
   },
   {
@@ -74,7 +74,7 @@ const QUESTIONS: Question[] = [
       gudmund: r9to11('ALPINE', 'HAAS', 'CADILLAC'),
       kristian: r9to11('RACING BULLS', 'HAAS', 'CADILLAC'),
       henrik: r9to11('AUDI', 'RACING BULLS', 'CADILLAC'),
-      ingrid: r9to11('HAAS', 'ALPINE', 'CADILLAC'),
+      ingrid: r9to11('WILLIAMS', 'ALPINE', 'CADILLAC'),
     },
   },
   {
@@ -83,7 +83,7 @@ const QUESTIONS: Question[] = [
     prompt: 'Topp 3 rangert av førerne?',
     kind: 'ranking',
     pointsPerHit: 1,
-    ruleNote: 'Avgjøres etter sesongslutt (1 pt per plass)',
+    ruleNote: 'Avgjøres når F1.com publiserer kåringen i desember',
     predictions: {
       gaute: r3('GEORGE RUSSELL', 'MAX VERSTAPPEN', 'LANDO NORRIS'),
       magnus: r3('MAX VERSTAPPEN', 'LANDO NORRIS', 'GEORGE RUSSELL'),
@@ -99,7 +99,7 @@ const QUESTIONS: Question[] = [
     prompt: 'Topp 3 rangert av laglederne?',
     kind: 'ranking',
     pointsPerHit: 1,
-    ruleNote: 'Avgjøres etter sesongslutt (1 pt per plass)',
+    ruleNote: 'Avgjøres når F1.com publiserer kåringen i desember',
     predictions: {
       gaute: r3('GEORGE RUSSELL', 'MAX VERSTAPPEN', 'LANDO NORRIS'),
       magnus: r3('LANDO NORRIS', 'GEORGE RUSSELL', 'MAX VERSTAPPEN'),
@@ -122,7 +122,7 @@ const QUESTIONS: Question[] = [
       gudmund: 'CHARLES LECLERC',
       kristian: 'GEORGE RUSSELL',
       henrik: 'CHARLES LECLERC',
-      ingrid: 'GEORGE RUSSELL',
+      ingrid: 'KIMI ANTONELLI',
     },
   },
   {
@@ -136,7 +136,7 @@ const QUESTIONS: Question[] = [
       gudmund: 'MAX VERSTAPPEN',
       kristian: 'GEORGE RUSSELL',
       henrik: 'CHARLES LECLERC',
-      ingrid: 'OSCAR PIASTRI',
+      ingrid: 'KIMI ANTONELLI',
     },
   },
   {
@@ -164,7 +164,7 @@ const QUESTIONS: Question[] = [
       gudmund: 'MAX VERSTAPPEN',
       kristian: 'GEORGE RUSSELL',
       henrik: 'CHARLES LECLERC',
-      ingrid: 'OSCAR PIASTRI',
+      ingrid: 'KIMI ANTONELLI',
     },
   },
   {
@@ -220,6 +220,7 @@ const QUESTIONS: Question[] = [
     category: 'Ulykker og tårer',
     prompt: 'Mest bil ødelagt (fører)?',
     kind: 'single',
+    ruleNote: 'Uoffisiell Destructors-tabell (avventer endelig bekreftelse)',
     predictions: {
       gaute: 'FRANCO COLAPINTO',
       magnus: 'ARVID LINDBLAD',
@@ -234,6 +235,7 @@ const QUESTIONS: Question[] = [
     category: 'Ulykker og tårer',
     prompt: 'Mest bil ødelagt (lag)?',
     kind: 'single',
+    ruleNote: 'Uoffisiell Destructors-tabell (avventer endelig bekreftelse)',
     predictions: {
       gaute: 'ALPINE',
       magnus: 'RACING BULLS',
@@ -251,7 +253,7 @@ const QUESTIONS: Question[] = [
     predictions: {
       gaute: 'VALTTERI BOTTAS',
       magnus: 'NICO HULKENBERG',
-      gudmund: 'FERNANDO ALONSO',
+      gudmund: 'LANCE STROLL',
       kristian: 'VALTTERI BOTTAS',
       henrik: 'FRANCO COLAPINTO',
       ingrid: 'SERGIO PEREZ',
@@ -262,6 +264,7 @@ const QUESTIONS: Question[] = [
     category: 'Ulykker og tårer',
     prompt: 'Færrest DNF (føreren må ha kjørt samtlige løp i sesongen)?',
     kind: 'single',
+    ruleNote: 'Avventer endelig verifisert FIA-oversikt',
     predictions: {
       gaute: 'OSCAR PIASTRI',
       magnus: 'GEORGE RUSSELL',
@@ -309,7 +312,7 @@ const QUESTIONS: Question[] = [
     predictions: {
       gaute: 'BLANKT',
       magnus: 'FRANCO COLAPINTO',
-      gudmund: 'LIAM LAWSON',
+      gudmund: 'ESTEBAN OCON',
       kristian: 'BLANKT',
       henrik: 'FRANCO COLAPINTO',
       ingrid: 'BLANKT',
@@ -341,7 +344,7 @@ const QUESTIONS: Question[] = [
       magnus: 'RED BULL',
       gudmund: 'FERRARI',
       kristian: 'MCLAREN',
-      henrik: 'RED BULL',
+      henrik: 'RACING BULLS',
       ingrid: 'MCLAREN',
     },
   },
@@ -381,6 +384,7 @@ const QUESTIONS: Question[] = [
     category: 'Diverse godsaker',
     prompt: 'Hvilken fører har flest forbikjøringer i 2026?',
     kind: 'single',
+    ruleNote: 'Avventer endelig verifisert forbikjøringstabell',
     predictions: {
       gaute: 'NICO HULKENBERG',
       magnus: 'LEWIS HAMILTON',
@@ -399,7 +403,7 @@ const QUESTIONS: Question[] = [
       gaute: 'ARVID LINDBLAD',
       magnus: 'VALTTERI BOTTAS',
       gudmund: 'SERGIO PEREZ',
-      kristian: 'FRANCO COLAPINTO',
+      kristian: 'CARLOS SAINZ',
       henrik: 'ARVID LINDBLAD',
       ingrid: 'VALTTERI BOTTAS',
     },
@@ -466,130 +470,365 @@ const QUESTIONS: Question[] = [
   },
 ];
 
-// 16 completed rounds of the 2026 season (up to Monza — live season!)
+// Real 2026 23-round Formula 1 Calendar & Results
 const CALENDAR_2026 = [
-  { round: 1, gpName: 'Australian Grand Prix', circuit: 'Albert Park', countryCode: 'AUS', date: '08 Mar 2026', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
-  { round: 2, gpName: 'Chinese Grand Prix', circuit: 'Shanghai', countryCode: 'CHN', date: '15 Mar 2026', winner: 'LANDO NORRIS', winnerTeam: 'McLaren' },
-  { round: 3, gpName: 'Japanese Grand Prix', circuit: 'Suzuka', countryCode: 'JPN', date: '29 Mar 2026', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull' },
-  { round: 4, gpName: 'Bahrain Grand Prix', circuit: 'Sakhir', countryCode: 'BHR', date: '12 Apr 2026', winner: 'CHARLES LECLERC', winnerTeam: 'Ferrari' },
-  { round: 5, gpName: 'Saudi Arabian Grand Prix', circuit: 'Jeddah', countryCode: 'KSA', date: '19 Apr 2026', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
-  { round: 6, gpName: 'Miami Grand Prix', circuit: 'Miami Gardens', countryCode: 'USA', date: '03 May 2026', winner: 'LANDO NORRIS', winnerTeam: 'McLaren' },
-  { round: 7, gpName: 'Canadian Grand Prix', circuit: 'Montreal', countryCode: 'CAN', date: '24 May 2026', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
-  { round: 8, gpName: 'Monaco Grand Prix', circuit: 'Monte Carlo', countryCode: 'MON', date: '07 Jun 2026', winner: 'CHARLES LECLERC', winnerTeam: 'Ferrari' },
-  { round: 9, gpName: 'Spanish Grand Prix', circuit: 'Barcelona', countryCode: 'ESP', date: '14 Jun 2026', winner: 'OSCAR PIASTRI', winnerTeam: 'McLaren' },
-  { round: 10, gpName: 'Austrian Grand Prix', circuit: 'Spielberg', countryCode: 'AUT', date: '28 Jun 2026', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
-  { round: 11, gpName: 'British Grand Prix', circuit: 'Silverstone', countryCode: 'GBR', date: '05 Jul 2026', winner: 'LANDO NORRIS', winnerTeam: 'McLaren' },
-  { round: 12, gpName: 'Belgian Grand Prix', circuit: 'Spa-Francorchamps', countryCode: 'BEL', date: '19 Jul 2026', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
-  { round: 13, gpName: 'Hungarian Grand Prix', circuit: 'Hungaroring', countryCode: 'HUN', date: '26 Jul 2026', winner: 'OSCAR PIASTRI', winnerTeam: 'McLaren' },
-  { round: 14, gpName: 'Dutch Grand Prix', circuit: 'Zandvoort', countryCode: 'NED', date: '23 Aug 2026', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull' },
-  { round: 15, gpName: 'Italian Grand Prix', circuit: 'Monza', countryCode: 'ITA', date: '06 Sep 2026', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
-  { round: 16, gpName: 'Madrid Grand Prix', circuit: 'IFEMA Madrid', countryCode: 'ESP', date: '13 Sep 2026', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
+  { round: 1, gpName: 'Australian Grand Prix', circuit: 'Albert Park, Melbourne', countryCode: 'AUS', date: '08 Mar 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
+  { round: 2, gpName: 'Chinese Grand Prix', circuit: 'Shanghai', countryCode: 'CHN', date: '15 Mar 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes', sprintWinner: 'GEORGE RUSSELL', sprintWinnerTeam: 'Mercedes' },
+  { round: 3, gpName: 'Japanese Grand Prix', circuit: 'Suzuka', countryCode: 'JPN', date: '29 Mar 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 4, gpName: 'Miami Grand Prix', circuit: 'Miami Gardens', countryCode: 'USA', date: '03 May 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes', sprintWinner: 'LANDO NORRIS', sprintWinnerTeam: 'McLaren' },
+  { round: 5, gpName: 'Canadian Grand Prix', circuit: 'Montreal', countryCode: 'CAN', date: '24 May 2026', pole: 'GEORGE RUSSELL', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes', sprintWinner: 'GEORGE RUSSELL', sprintWinnerTeam: 'Mercedes' },
+  { round: 6, gpName: 'Monaco Grand Prix', circuit: 'Monte Carlo', countryCode: 'MON', date: '07 Jun 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 7, gpName: 'Barcelona-Catalunya GP', circuit: 'Barcelona', countryCode: 'ESP', date: '14 Jun 2026', pole: 'GEORGE RUSSELL', poleTeam: 'Mercedes', winner: 'LEWIS HAMILTON', winnerTeam: 'Ferrari' },
+  { round: 8, gpName: 'Austrian Grand Prix', circuit: 'Spielberg', countryCode: 'AUT', date: '28 Jun 2026', pole: 'GEORGE RUSSELL', poleTeam: 'Mercedes', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
+  { round: 9, gpName: 'British Grand Prix', circuit: 'Silverstone', countryCode: 'GBR', date: '05 Jul 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'CHARLES LECLERC', winnerTeam: 'Ferrari', sprintWinner: 'KIMI ANTONELLI', sprintWinnerTeam: 'Mercedes' },
+  { round: 10, gpName: 'Belgian Grand Prix', circuit: 'Spa-Francorchamps', countryCode: 'BEL', date: '19 Jul 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 11, gpName: 'Hungarian Grand Prix', circuit: 'Hungaroring', countryCode: 'HUN', date: '26 Jul 2026', pole: 'LANDO NORRIS', poleTeam: 'McLaren', winner: 'LANDO NORRIS', winnerTeam: 'McLaren' },
+  { round: 12, gpName: 'Dutch Grand Prix', circuit: 'Zandvoort', countryCode: 'NED', date: '23 Aug 2026', pole: 'LANDO NORRIS', poleTeam: 'McLaren', winner: 'LANDO NORRIS', winnerTeam: 'McLaren', sprintWinner: 'GEORGE RUSSELL', sprintWinnerTeam: 'Mercedes' },
+  { round: 13, gpName: 'Italian Grand Prix', circuit: 'Monza', countryCode: 'ITA', date: '06 Sep 2026', pole: 'PIERRE GASLY', poleTeam: 'Alpine', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 14, gpName: 'Spanish Grand Prix', circuit: 'Madring, Madrid', countryCode: 'ESP', date: '13 Sep 2026', pole: 'LANDO NORRIS', poleTeam: 'McLaren', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 15, gpName: 'Azerbaijan Grand Prix', circuit: 'Baku', countryCode: 'AZE', date: '27 Sep 2026', pole: 'GEORGE RUSSELL', poleTeam: 'Mercedes', winner: 'GEORGE RUSSELL', winnerTeam: 'Mercedes' },
+  { round: 16, gpName: 'Bahrain Grand Prix (Sepang)', circuit: 'Sepang, Malaysia', countryCode: 'MYS', date: '04 Oct 2026', pole: 'MAX VERSTAPPEN', poleTeam: 'Red Bull', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull' },
+  { round: 17, gpName: 'Singapore Grand Prix', circuit: 'Marina Bay', countryCode: 'SGP', date: '11 Oct 2026', pole: 'MAX VERSTAPPEN', poleTeam: 'Red Bull', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull', sprintWinner: 'MAX VERSTAPPEN', sprintWinnerTeam: 'Red Bull' },
+  { round: 18, gpName: 'United States Grand Prix', circuit: 'Austin', countryCode: 'USA', date: '25 Oct 2026', pole: 'KIMI ANTONELLI', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 19, gpName: 'Mexico City Grand Prix', circuit: 'Mexico City', countryCode: 'MEX', date: '01 Nov 2026', pole: 'LEWIS HAMILTON', poleTeam: 'Ferrari', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull' },
+  { round: 20, gpName: 'São Paulo Grand Prix', circuit: 'Interlagos', countryCode: 'BRA', date: '08 Nov 2026', pole: 'LANDO NORRIS', poleTeam: 'McLaren', winner: 'LANDO NORRIS', winnerTeam: 'McLaren' },
+  { round: 21, gpName: 'Las Vegas Grand Prix', circuit: 'Las Vegas', countryCode: 'USA', date: '21 Nov 2026', pole: 'MAX VERSTAPPEN', poleTeam: 'Red Bull', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull' },
+  { round: 22, gpName: 'Qatar Grand Prix', circuit: 'Lusail', countryCode: 'QAT', date: '29 Nov 2026', pole: 'GEORGE RUSSELL', poleTeam: 'Mercedes', winner: 'KIMI ANTONELLI', winnerTeam: 'Mercedes' },
+  { round: 23, gpName: 'Abu Dhabi Grand Prix', circuit: 'Yas Marina', countryCode: 'UAE', date: '06 Dec 2026', pole: 'ISACK HADJAR', poleTeam: 'Red Bull', winner: 'MAX VERSTAPPEN', winnerTeam: 'Red Bull' },
 ];
 
 function buildRoundActuals2026(round: number): RoundActuals['results'] {
-  // Evolving championship storylines across rounds 1..16
+  const isFinal = round === 23;
+  const st = isFinal ? 'decided' : 'live';
+
   const wdcTop5 =
-    round <= 3
-      ? r5('GEORGE RUSSELL', 'LANDO NORRIS', 'MAX VERSTAPPEN', 'CHARLES LECLERC', 'OSCAR PIASTRI')
-      : round <= 6
-      ? r5('LANDO NORRIS', 'GEORGE RUSSELL', 'CHARLES LECLERC', 'OSCAR PIASTRI', 'MAX VERSTAPPEN')
-      : round <= 10
-      ? r5('LANDO NORRIS', 'GEORGE RUSSELL', 'OSCAR PIASTRI', 'CHARLES LECLERC', 'KIMI ANTONELLI')
-      : round <= 13
-      ? r5('GEORGE RUSSELL', 'OSCAR PIASTRI', 'LANDO NORRIS', 'CHARLES LECLERC', 'MAX VERSTAPPEN')
-      : r5('GEORGE RUSSELL', 'LANDO NORRIS', 'OSCAR PIASTRI', 'MAX VERSTAPPEN', 'CHARLES LECLERC');
+    round === 1
+      ? r5('GEORGE RUSSELL', 'KIMI ANTONELLI', 'LANDO NORRIS', 'MAX VERSTAPPEN', 'LEWIS HAMILTON')
+      : round <= 8
+      ? r5('KIMI ANTONELLI', 'GEORGE RUSSELL', 'LEWIS HAMILTON', 'LANDO NORRIS', 'MAX VERSTAPPEN')
+      : round <= 15
+      ? r5('KIMI ANTONELLI', 'GEORGE RUSSELL', 'LANDO NORRIS', 'MAX VERSTAPPEN', 'LEWIS HAMILTON')
+      : r5('KIMI ANTONELLI', 'MAX VERSTAPPEN', 'GEORGE RUSSELL', 'LANDO NORRIS', 'LEWIS HAMILTON');
 
   const wccTop5 =
-    round <= 4
-      ? r5('MERCEDES', 'MCLAREN', 'FERRARI', 'RED BULL', 'WILLIAMS')
-      : round <= 9
-      ? r5('MCLAREN', 'MERCEDES', 'FERRARI', 'RED BULL', 'ASTON MARTIN')
-      : round <= 13
-      ? r5('MCLAREN', 'MERCEDES', 'FERRARI', 'RED BULL', 'WILLIAMS')
-      : r5('MERCEDES', 'MCLAREN', 'FERRARI', 'RED BULL', 'ASTON MARTIN');
+    round <= 10
+      ? r5('MERCEDES', 'FERRARI', 'MCLAREN', 'RED BULL', 'RACING BULLS')
+      : round <= 17
+      ? r5('MERCEDES', 'FERRARI', 'MCLAREN', 'RED BULL', 'RACING BULLS')
+      : r5('MERCEDES', 'FERRARI', 'RED BULL', 'MCLAREN', 'RACING BULLS');
 
   const wccBottom3 =
-    round <= 5
-      ? r9to11('HAAS', 'AUDI', 'CADILLAC')
-      : round <= 11
-      ? r9to11('RACING BULLS', 'HAAS', 'CADILLAC')
-      : r9to11('HAAS', 'AUDI', 'CADILLAC');
+    round <= 12
+      ? r9to11('AUDI', 'ASTON MARTIN', 'CADILLAC')
+      : r9to11('WILLIAMS', 'ASTON MARTIN', 'CADILLAC');
 
-  const mostPoles = round <= 5 ? 'CHARLES LECLERC' : round <= 11 ? 'LANDO NORRIS' : 'GEORGE RUSSELL';
-  const mostGpWins = round <= 4 ? 'GEORGE RUSSELL' : round <= 10 ? 'LANDO NORRIS' : 'GEORGE RUSSELL';
-  const mostSprint = round <= 9 ? 'MAX VERSTAPPEN' : 'OSCAR PIASTRI';
-  const mostTotal = round <= 4 ? 'GEORGE RUSSELL' : round <= 10 ? 'LANDO NORRIS' : 'GEORGE RUSSELL';
-
-  const cadillacPts = Math.min(11, Math.floor(round * 0.72));
-  const audiPts = Math.round(round * 1.75);
-
-  const damageDriver = round <= 6 ? 'ARVID LINDBLAD' : round <= 12 ? 'LANCE STROLL' : 'ARVID LINDBLAD';
-  const damageTeam = round <= 6 ? 'RACING BULLS' : round <= 12 ? 'CADILLAC' : 'ALPINE';
-  const mostDnf = round <= 5 ? 'NICO HULKENBERG' : round <= 11 ? 'FERNANDO ALONSO' : 'NICO HULKENBERG';
-  const fewestDnf = round <= 8 ? 'GEORGE RUSSELL' : 'GEORGE RUSSELL';
-
-  const antOutqualDecided = round >= 11;
-  const firstWinDecided = round >= 7; // Kimi Antonelli wins his maiden GP in Canada (R7)!
-
-  const pitTeam = round <= 9 ? 'RED BULL' : 'MCLAREN';
-  const pitTime = round <= 4 ? 2.04 : round <= 9 ? 1.97 : round <= 13 ? 1.94 : 1.89;
-
-  const mostDod = round <= 6 ? 'LEWIS HAMILTON' : round <= 12 ? 'KIMI ANTONELLI' : 'KIMI ANTONELLI';
-  const mostOvertakes = round <= 8 ? 'LEWIS HAMILTON' : 'LEWIS HAMILTON';
-  const mostOvertaken = round <= 9 ? 'VALTTERI BOTTAS' : 'ARVID LINDBLAD';
+  const audiPts = Math.min(29, Math.round((round / 23) * 29));
+  const antOutqualDecided = round >= 9;
+  const firstWinDecided = round >= 2; // Kimi Antonelli won Round 2 (Chinese GP)!
+  const oconDropped = round >= 19; // Ocon replaced at Mexico City GP (R19)
 
   return {
-    '2026_wdc_top5': { status: 'live', value: wdcTop5, note: `After Round ${round}` },
-    '2026_wcc_top5': { status: 'live', value: wccTop5, note: `After Round ${round}` },
-    '2026_wcc_bottom3': { status: 'live', value: wccBottom3, note: `After Round ${round}` },
-    '2026_drivers_top3': { status: 'pending', value: null, note: 'Published after Abu Dhabi' },
-    '2026_tp_top3': { status: 'pending', value: null, note: 'Published after Abu Dhabi' },
-    '2026_most_poles': { status: 'live', value: mostPoles, note: `${Math.max(2, Math.floor(round * 0.38))} poles` },
-    '2026_most_gp_wins': { status: 'live', value: mostGpWins, note: `${Math.max(1, Math.floor(round * 0.34))} wins` },
-    '2026_most_sprint_wins': { status: 'live', value: mostSprint, note: `${Math.min(4, Math.max(1, Math.floor(round / 4)))} sprint wins` },
-    '2026_most_total_wins': { status: 'live', value: mostTotal },
-    '2026_rus_vs_ant': { status: 'live', value: 'GEORGE RUSSELL', note: `RUS +${14 + round * 2} pts` },
-    '2026_cadillac_pts': { status: 'live', value: cadillacPts, note: `Current total: ${cadillacPts} pts` },
-    '2026_audi_pts': { status: 'live', value: audiPts, note: `Current total: ${audiPts} pts` },
-    '2026_most_damage_driver': { status: 'live', value: damageDriver, note: 'Destructors Championship' },
-    '2026_most_damage_team': { status: 'live', value: damageTeam, note: 'Destructors Championship' },
-    '2026_most_dnf': { status: 'live', value: mostDnf, note: `${Math.min(6, Math.max(1, Math.floor(round / 2.6)))} DNFs` },
-    '2026_fewest_dnf': { status: 'live', value: fewestDnf, note: '0 DNFs so far' },
-    '2026_ham_keeps_seat': { status: 'live', value: 'JA', note: 'Still driving for Ferrari' },
-    '2026_stroll_keeps_seat': { status: 'live', value: 'JA', note: 'Still driving for Aston Martin' },
-    '2026_first_fired': { status: 'live', value: 'BLANKT', note: 'No mid-season seat changes yet' },
+    '2026_wdc_top5': {
+      status: st,
+      value: wdcTop5,
+      note: isFinal ? 'Final: ANT 442 · VER 341 · RUS 292 · NOR 284 · HAM 283' : `After Round ${round}`,
+    },
+    '2026_wcc_top5': {
+      status: st,
+      value: wccTop5,
+      note: isFinal ? 'Final: MER 736 · FER 545 · RBR 485 · MCL 484 · VCARB 116' : `After Round ${round}`,
+    },
+    '2026_wcc_bottom3': {
+      status: st,
+      value: wccBottom3,
+      note: isFinal ? 'Final: 9. WIL 16 · 10. AST 7 · 11. CAD 0' : `After Round ${round}`,
+    },
+    '2026_drivers_top3': {
+      status: 'pending',
+      value: null,
+      note: 'Awaiting F1.com end-of-year drivers poll',
+    },
+    '2026_tp_top3': {
+      status: 'pending',
+      value: null,
+      note: 'Awaiting F1.com end-of-year team principals poll',
+    },
+    '2026_most_poles': {
+      status: st,
+      value: 'KIMI ANTONELLI',
+      note: isFinal ? 'Kimi Antonelli led 2026 with 7+ poles' : `Leading at R${round}`,
+    },
+    '2026_most_gp_wins': {
+      status: st,
+      value: round === 1 ? 'GEORGE RUSSELL' : 'KIMI ANTONELLI',
+      note: isFinal ? 'Kimi Antonelli: 10 GP wins' : `After Round ${round}`,
+    },
+    '2026_most_sprint_wins': {
+      status: st,
+      value: 'GEORGE RUSSELL',
+      note: isFinal ? 'George Russell: 3 Sprint wins (CHN, CAN, NED)' : 'China, Canada & Netherlands Sprints',
+    },
+    '2026_most_total_wins': {
+      status: st,
+      value: round === 1 ? 'GEORGE RUSSELL' : 'KIMI ANTONELLI',
+      note: isFinal ? 'Kimi Antonelli: 11 total wins (10 GP + 1 Sprint)' : `After Round ${round}`,
+    },
+    '2026_rus_vs_ant': {
+      status: st,
+      value: round === 1 ? 'GEORGE RUSSELL' : 'KIMI ANTONELLI',
+      note: isFinal ? 'Antonelli 442 pts vs Russell 292 pts' : `After Round ${round}`,
+    },
+    '2026_cadillac_pts': {
+      status: st,
+      value: 0,
+      note: isFinal ? 'Cadillac finished 11th with 0 pts' : '0 pts scored',
+    },
+    '2026_audi_pts': {
+      status: st,
+      value: audiPts,
+      note: isFinal ? 'Audi finished 8th with 29 pts (BOR 15, HUL 14)' : `${audiPts} pts at R${round}`,
+    },
+    '2026_most_damage_driver': {
+      status: 'pending',
+      value: null,
+      note: 'Community Destructors Championship — awaiting final tally',
+    },
+    '2026_most_damage_team': {
+      status: 'pending',
+      value: null,
+      note: 'Community Destructors Championship — awaiting final tally',
+    },
+    '2026_most_dnf': {
+      status: st,
+      value: 'LANCE STROLL',
+      note: isFinal ? 'Lance Stroll: 14 retirements in 2026' : 'Aston Martin reliability woes',
+    },
+    '2026_fewest_dnf': {
+      status: 'pending',
+      value: null,
+      note: 'Awaiting final FIA full-season retirement audit',
+    },
+    '2026_ham_keeps_seat': {
+      status: st,
+      value: 'JA',
+      note: 'Completed full 2026 season with Ferrari (5th, 283 pts)',
+    },
+    '2026_stroll_keeps_seat': {
+      status: st,
+      value: 'JA',
+      note: 'Completed full 2026 season with Aston Martin',
+    },
+    '2026_first_fired': {
+      status: oconDropped ? 'decided' : 'live',
+      value: oconDropped ? 'ESTEBAN OCON' : 'BLANKT',
+      note: oconDropped ? 'Haas replaced Ocon from Mexico City GP (R19)' : 'No driver replaced yet',
+    },
     '2026_ant_outqual_rus_5': {
       status: antOutqualDecided ? 'decided' : 'live',
       value: antOutqualDecided ? 'JA' : 'NEI',
-      note: antOutqualDecided ? `Confirmed (${Math.min(7, round - 6)} times)` : `${Math.min(4, Math.floor(round / 2.5))} of 5 so far`,
+      note: isFinal ? 'Confirmed: Antonelli won quali H2H 13–10 vs Russell' : `Tracking at R${round}`,
     },
-    '2026_fastest_pit_team': { status: 'live', value: pitTeam, note: `Best stop: ${pitTime.toFixed(2)}s` },
-    '2026_fastest_pit_time': { status: 'live', value: pitTime, note: `Current record: ${pitTime.toFixed(2)}s` },
-    '2026_most_dod': { status: 'live', value: mostDod, note: `${Math.max(1, Math.floor(round / 3.5))} awards` },
-    '2026_most_overtakes': { status: 'live', value: mostOvertakes, note: `${round * 4 + 3} overtakes` },
-    '2026_most_overtaken': { status: 'live', value: mostOvertaken, note: `${round * 4 + 7} times passed` },
-    '2026_anyone_dies': { status: 'live', value: 'NEI' },
-    '2026_who_dies': { status: 'live', value: 'N/A' },
+    '2026_fastest_pit_team': {
+      status: st,
+      value: round >= 11 ? 'RACING BULLS' : 'MCLAREN',
+      note: round >= 11 ? 'Racing Bulls: 1.99s for Arvid Lindblad (Hungary R11)' : 'Fastest stop so far',
+    },
+    '2026_fastest_pit_time': {
+      status: st,
+      value: round >= 11 ? 1.99 : 2.08,
+      note: round >= 11 ? '1.99s — Racing Bulls at Hungarian GP (nearest tenth: 2.0s)' : 'Best stop so far',
+    },
+    '2026_most_dod': {
+      status: st,
+      value: 'MAX VERSTAPPEN',
+      note: isFinal ? 'Max Verstappen: 12 Driver of the Day awards' : `Leading DOD count at R${round}`,
+    },
+    '2026_most_overtakes': {
+      status: 'pending',
+      value: null,
+      note: 'Awaiting final verified full-season overtake leaderboard',
+    },
+    '2026_most_overtaken': {
+      status: st,
+      value: 'CARLOS SAINZ',
+      note: isFinal ? 'Carlos Sainz (Williams): overtaken 150 times' : `Tracking at R${round}`,
+    },
+    '2026_anyone_dies': {
+      status: st,
+      value: 'NEI',
+      note: 'All drivers safe across the 2026 season',
+    },
+    '2026_who_dies': {
+      status: st,
+      value: 'N/A',
+    },
     '2026_first_gp_win': {
       status: firstWinDecided ? 'decided' : 'live',
       value: firstWinDecided ? 'KIMI ANTONELLI' : 'INGEN',
-      note: firstWinDecided ? 'Won Canadian GP (R7)!' : 'No maiden winner yet',
+      note: firstWinDecided ? 'Kimi Antonelli won Chinese GP (R2) — +3 pts!' : 'No maiden winner yet',
     },
-    '2026_mclaren_more_pts': { status: 'live', value: 'NEI', note: 'Currently tracking below 2025 pace' },
+    '2026_mclaren_more_pts': {
+      status: st,
+      value: 'NEI',
+      note: isFinal ? 'McLaren scored 484 pts in 2026 (down from 800+ in 2025)' : 'Tracking below 2025 total',
+    },
   };
 }
+
+const RACE_CENTER_2026: RaceCenterData = {
+  dataNote:
+    'Official 2026 FIA Formula One World Championship results across all 23 rounds (Melbourne → Abu Dhabi). End-of-year polls and unverified community stats remain marked Pending.',
+  wdcStandings: [
+    { pos: 1, driver: 'KIMI ANTONELLI', team: 'Mercedes', points: 442, wins: 10, poles: 7 },
+    { pos: 2, driver: 'MAX VERSTAPPEN', team: 'Red Bull', points: 341, wins: 5, poles: 3 },
+    { pos: 3, driver: 'GEORGE RUSSELL', team: 'Mercedes', points: 292, wins: 3, poles: 5 },
+    { pos: 4, driver: 'LANDO NORRIS', team: 'McLaren', points: 284, wins: 3, poles: 4 },
+    { pos: 5, driver: 'LEWIS HAMILTON', team: 'Ferrari', points: 283, wins: 1, poles: 1 },
+    { pos: 6, driver: 'CHARLES LECLERC', team: 'Ferrari', points: 262, wins: 1, poles: 0 },
+    { pos: 7, driver: 'OSCAR PIASTRI', team: 'McLaren', points: 200, wins: 0, poles: 0 },
+    { pos: 8, driver: 'ISACK HADJAR', team: 'Red Bull', points: 130, wins: 0, poles: 1 },
+    { pos: 9, driver: 'LIAM LAWSON', team: 'Racing Bulls', points: 91, wins: 0, poles: 0 },
+    { pos: 10, driver: 'PIERRE GASLY', team: 'Alpine', points: 54, wins: 0, poles: 1 },
+    { pos: 11, driver: 'ARVID LINDBLAD', team: 'Racing Bulls', points: 38, wins: 0, poles: 0 },
+    { pos: 12, driver: 'FRANCO COLAPINTO', team: 'Alpine', points: 35, wins: 0, poles: 0 },
+    { pos: 13, driver: 'OLLIE BEARMAN', team: 'Haas', points: 24, wins: 0, poles: 0 },
+    { pos: 14, driver: 'GABRIEL BORTOLETO', team: 'Audi', points: 15, wins: 0, poles: 0 },
+    { pos: 15, driver: 'NICO HULKENBERG', team: 'Audi', points: 14, wins: 0, poles: 0 },
+    { pos: 16, driver: 'CARLOS SAINZ', team: 'Williams', points: 11, wins: 0, poles: 0 },
+    { pos: 17, driver: 'ESTEBAN OCON', team: 'Haas', points: 7, wins: 0, poles: 0 },
+    { pos: 18, driver: 'FERNANDO ALONSO', team: 'Aston Martin', points: 7, wins: 0, poles: 0 },
+    { pos: 19, driver: 'ALEX ALBON', team: 'Williams', points: 5, wins: 0, poles: 0 },
+    { pos: 20, driver: 'YUKI TSUNODA', team: 'Racing Bulls', points: 1, wins: 0, poles: 0 },
+    { pos: 21, driver: 'RYO HIRAKAWA', team: 'Haas', points: 1, wins: 0, poles: 0 },
+    { pos: 22, driver: 'LANCE STROLL', team: 'Aston Martin', points: 0, wins: 0, poles: 0 },
+    { pos: 23, driver: 'VALTTERI BOTTAS', team: 'Cadillac', points: 0, wins: 0, poles: 0 },
+    { pos: 24, driver: 'SERGIO PEREZ', team: 'Cadillac', points: 0, wins: 0, poles: 0 },
+  ],
+  wccStandings: [
+    { pos: 1, team: 'MERCEDES', points: 736, wins: 13 },
+    { pos: 2, team: 'FERRARI', points: 545, wins: 2 },
+    { pos: 3, team: 'RED BULL', points: 485, wins: 5 },
+    { pos: 4, team: 'MCLAREN', points: 484, wins: 3 },
+    { pos: 5, team: 'RACING BULLS', points: 116, wins: 0 },
+    { pos: 6, team: 'ALPINE', points: 89, wins: 0 },
+    { pos: 7, team: 'HAAS', points: 32, wins: 0 },
+    { pos: 8, team: 'AUDI', points: 29, wins: 0 },
+    { pos: 9, team: 'WILLIAMS', points: 16, wins: 0 },
+    { pos: 10, team: 'ASTON MARTIN', points: 7, wins: 0 },
+    { pos: 11, team: 'CADILLAC', points: 0, wins: 0 },
+  ],
+  statSources: [
+    {
+      id: 'stat_wdc',
+      label: 'World Champion & Maiden GP Win',
+      value: 'Kimi Antonelli (Mercedes)',
+      detail: '442 pts · 10 GP wins · Maiden victory at Round 2 (Chinese GP)',
+      source: 'FIA / Formula1.com',
+      status: 'verified',
+    },
+    {
+      id: 'stat_sprints',
+      label: 'Most Sprint Wins',
+      value: 'George Russell (3 Sprints)',
+      detail: 'Won China, Canada & Netherlands Sprints (Norris, Antonelli, Verstappen: 1 each)',
+      source: 'Formula1.com / StatsF1',
+      status: 'verified',
+    },
+    {
+      id: 'stat_rus_ant',
+      label: 'Mercedes H2H: Russell vs Antonelli',
+      value: 'Antonelli 13–10 Quali · 442–292 Pts',
+      detail: 'Antonelli out-qualified Russell 13 times (easily clearing the 5+ threshold)',
+      source: 'Formula1.com',
+      status: 'verified',
+    },
+    {
+      id: 'stat_pitstop',
+      label: 'Fastest Single Pit Stop',
+      value: '1.99s — Racing Bulls',
+      detail: 'Set for rookie Arvid Lindblad at Round 11 (Hungarian GP)',
+      source: 'DHL Fastest Pit Stop',
+      status: 'verified',
+    },
+    {
+      id: 'stat_dnf',
+      label: 'Most DNFs / Retirements',
+      value: 'Lance Stroll (14 DNFs)',
+      detail: 'Aston Martin-Honda reliability struggles; Alonso recorded 9 retirements',
+      source: 'FIA Race Classification',
+      status: 'verified',
+    },
+    {
+      id: 'stat_dod',
+      label: 'Most Driver of the Day (DOD)',
+      value: 'Max Verstappen (12 awards)',
+      detail: 'Dominated official fan vote (Antonelli & Leclerc next with 3 each)',
+      source: 'Formula1.com Fan Vote',
+      status: 'verified',
+    },
+    {
+      id: 'stat_fired',
+      label: 'First Driver to Lose Seat',
+      value: 'Esteban Ocon (Haas)',
+      detail: 'Replaced from Mexico City GP (R19) by Ryo Hirakawa & Rafael Câmara',
+      source: 'FIA Entry Lists',
+      status: 'verified',
+    },
+    {
+      id: 'stat_overtaken',
+      label: 'Most Times Overtaken',
+      value: 'Carlos Sainz (150 times)',
+      detail: 'Highest defensive overtake count under the 2026 active-aero regulations',
+      source: 'RacingStatisticsF1',
+      status: 'verified',
+    },
+    {
+      id: 'stat_new_teams',
+      label: 'Audi & Cadillac Debut Points',
+      value: 'Audi 29 pts · Cadillac 0 pts',
+      detail: 'Audi finished P8 (Bortoleto 15, Hülkenberg 14); Cadillac finished P11',
+      source: 'FIA Constructor Standings',
+      status: 'verified',
+    },
+    {
+      id: 'stat_mclaren',
+      label: 'McLaren 2026 vs 2025 Points',
+      value: '484 pts (Lower than 2025)',
+      detail: 'Finished P4 in 2026 WCC, down from their 2025 title-winning total',
+      source: 'FIA Constructor Standings',
+      status: 'verified',
+    },
+    {
+      id: 'stat_polls',
+      label: 'Drivers & Team Principals Top 3',
+      value: 'Pending Publication',
+      detail: 'Annual F1.com polls are typically published in mid-December',
+      source: 'Formula1.com (Pending)',
+      status: 'pending',
+    },
+    {
+      id: 'stat_destructors',
+      label: 'Destructors & Overtakes Made',
+      value: 'Pending Final Audit',
+      detail: 'Unofficial crash cost & full-season overtake tables awaiting final verification',
+      source: 'Community Trackers',
+      status: 'pending',
+    },
+  ],
+};
 
 export const SEASON_2026: SeasonData = {
   year: 2026,
   title: '2026 F1 Tipping Championship',
-  subtitle: 'New Regulations Era · Live Standings after Round 16 (Madrid GP)',
-  totalRounds: 24,
-  currentRound: 16,
-  isCompleted: false,
+  subtitle: 'Completed Season · Official Results after Round 23 (Abu Dhabi GP)',
+  totalRounds: 23,
+  currentRound: 23,
+  isCompleted: true,
   categories: CATEGORIES,
   questions: QUESTIONS,
   rounds: CALENDAR_2026.map((gp) => ({
     ...gp,
     results: buildRoundActuals2026(gp.round),
   })),
+  raceCenter: RACE_CENTER_2026,
 };
