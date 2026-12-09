@@ -37,6 +37,19 @@ export interface Question {
   predictions: Record<PlayerId, AnswerValue>;
 }
 
+export interface RoundHighlight {
+  driver: string;
+  team: string;
+  value?: string;
+}
+
+export interface PodiumEntry {
+  pos: number;
+  driver: string;
+  team: string;
+  note?: string;
+}
+
 export interface RoundActuals {
   round: number;
   gpName: string;
@@ -49,6 +62,11 @@ export interface RoundActuals {
   winnerTeam: string;
   sprintWinner?: string;
   sprintWinnerTeam?: string;
+  fastestLap?: RoundHighlight;
+  fastestPitStop?: RoundHighlight;
+  driverOfTheDay?: RoundHighlight;
+  podium?: PodiumEntry[];
+  raceNote?: string;
   /** Map from questionId -> { status, value } */
   results: Record<
     string,
@@ -58,6 +76,25 @@ export interface RoundActuals {
       note?: string;
     }
   >;
+}
+
+export interface UpcomingSession {
+  name: string;
+  day: string;
+  timeCet: string;
+}
+
+export interface UpcomingRace2027 {
+  round: number;
+  gpName: string;
+  circuit: string;
+  countryCode: string;
+  raceDate: string;
+  isSprint: boolean;
+  tzLabel: 'CET (UTC+1)' | 'CEST (UTC+2)';
+  raceStartCet: string;
+  sessions: UpcomingSession[];
+  note?: string;
 }
 
 export interface WdcStandingRow {

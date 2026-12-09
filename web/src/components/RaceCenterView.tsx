@@ -2,15 +2,19 @@ import React, { useState } from 'react';
 import {
   Award,
   Calendar,
+  CalendarClock,
   CheckCircle2,
   Clock,
   Database,
   Flag,
+  Info,
   Trophy,
   Zap,
 } from 'lucide-react';
+import { CALENDAR_2027 } from '../data/calendar2027';
 import { getEntityTeamColor } from '../data/players';
-import type { SeasonData } from '../types';
+import type { RoundActuals, SeasonData, UpcomingRace2027 } from '../types';
+import { RaceDetailModal } from './RaceDetailModal';
 
 interface RaceCenterViewProps {
   season: SeasonData;
@@ -18,7 +22,7 @@ interface RaceCenterViewProps {
   onSelectRound: (idx: number) => void;
 }
 
-type SubView = 'schedule' | 'standings' | 'sources';
+type SubView = 'schedule' | 'standings' | 'sources' | 'upcoming2027';
 
 export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
   season,
@@ -26,9 +30,11 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
   onSelectRound,
 }) => {
   const [subView, setSubView] = useState<SubView>('schedule');
+  const [selectedCompletedRace, setSelectedCompletedRace] = useState<RoundActuals | null>(null);
+  const [selectedUpcomingRace, setSelectedUpcomingRace] = useState<UpcomingRace2027 | null>(null);
+
   const rc = season.raceCenter;
   const hasOfficialTables = Boolean(rc);
-
   const sprintRounds = season.rounds.filter((r) => r.sprintWinner);
 
   return (
@@ -39,11 +45,15 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
           <div className="round-kicker" style={{ color: '#ff554f' }}>
             <Database size={14} />
             <span>
-              {season.year} OFFICIAL RACE CENTER · {season.rounds.length} ROUNDS
+              {subView === 'upcoming2027'
+                ? '2027 UPCOMING CALENDAR · 24 ROUNDS · CET / CEST'
+                : `${season.year} OFFICIAL RACE CENTER · ${season.rounds.length} ROUNDS`}
             </span>
           </div>
           <h2 className="round-title" style={{ marginTop: 2 }}>
-            {season.year} Schedule, Standings &amp; Prediction Sources
+            {subView === 'upcoming2027'
+              ? '2027 F1 Schedule & Weekend Session Times (CET)'
+              : `${season.year} Schedule, Standings & Prediction Sources`}
           </h2>
           <p
             style={{
@@ -53,9 +63,11 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
               maxWidth: 720,
             }}
           >
-            {rc
+            {subView === 'upcoming2027'
+              ? 'Click any upcoming 2027 Grand Prix to view its full weekend session timetable converted to CET / CEST (Europe/Oslo), including all 10 Sprint weekends.'
+              : rc
               ? rc.dataNote
-              : `Race-by-race winners and calendar for the ${season.year} season. Full official WDC/WCC source tables are loaded for 2026.`}
+              : `Race-by-race winners and calendar for the ${season.year} season. Click any round to inspect weekend highlights.`}
           </p>
         </div>
 
@@ -66,7 +78,16 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
             onClick={() => setSubView('schedule')}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Calendar size={13} /> Schedule &amp; Results ({season.rounds.length})
+              <Calendar size={13} /> {season.year} Results ({season.rounds.length})
+            </span>
+          </button>
+          <button
+            type="button"
+            className={`filter-pill ${subView === 'upcoming2027' ? 'active' : ''}`}
+            onClick={() => setSubView('upcoming2027')}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <CalendarClock size={13} /> 2027 Schedule (24)
             </span>
           </button>
           {hasOfficialTables && (
@@ -77,7 +98,7 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
                 onClick={() => setSubView('standings')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <Trophy size={13} /> WDC &amp; WCC Standings
+                  <Trophy size={13} /> WDC &amp; WCC
                 </span>
               </button>
               <button
@@ -86,7 +107,7 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
                 onClick={() => setSubView('sources')}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <Award size={13} /> Prediction Sources ({rc!.statSources.length})
+                  <Award size={13} /> Sources ({rc!.statSources.length})
                 </span>
               </button>
             </>
@@ -94,15 +115,15 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
         </div>
       </div>
 
-      {/* === SUBVIEW 1: SCHEDULE & RACE RESULTS === */}
+      {/* === SUBVIEW 1: COMPLETED SEASON SCHEDULE & RACE RESULTS === */}
       {subView === 'schedule' && (
         <div>
           <div className="f1-section-header">
             <h3 className="f1-section-title">
               {season.year} Race Calendar &amp; Results
             </h3>
-            <span style={{ fontSize: '0.82rem', color: 'var(--f1-muted)', fontWeight: 600 }}>
-              Click any round to jump the top timeline to that GP
+            <span style={{ fontSize: '0.82rem', color: 'var(--f1-muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <Info size={14} color="#ff554f" /> Click any race for Fastest Lap, Fastest Pit Stop, Pole &amp; Driver of the Day
             </span>
           </div>
 
@@ -116,7 +137,8 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
                     <th>Date</th>
                     <th>Pole Position</th>
                     <th>GP Winner</th>
-                    <th>Sprint Winner</th>
+                    <th>Fastest Pit</th>
+                    <th>Driver of the Day</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -124,29 +146,42 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
                     const isSelected = idx === selectedRoundIndex;
                     const winColor = getEntityTeamColor(r.winnerTeam) ?? '#e10600';
                     const poleColor = r.poleTeam ? getEntityTeamColor(r.poleTeam) : null;
-                    const sprintColor = r.sprintWinnerTeam
-                      ? getEntityTeamColor(r.sprintWinnerTeam)
-                      : null;
 
                     return (
                       <tr
                         key={r.round}
-                        onClick={() => onSelectRound(idx)}
+                        onClick={() => setSelectedCompletedRace(r)}
                         style={{
-                          background: isSelected ? 'rgba(225, 6, 0, 0.12)' : undefined,
+                          background: isSelected ? 'rgba(225, 6, 0, 0.1)' : undefined,
                         }}
                       >
                         <td className="pos-cell tabular">
-                          <span
-                            style={{
-                              color: isSelected ? '#ff554f' : 'var(--f1-text)',
-                            }}
-                          >
+                          <span style={{ color: isSelected ? '#ff554f' : 'var(--f1-text)' }}>
                             R{r.round}
                           </span>
                         </td>
                         <td>
-                          <div style={{ fontWeight: 700 }}>{r.gpName}</div>
+                          <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <span>{r.gpName}</span>
+                            {r.sprintWinner && (
+                              <span
+                                title={`Sprint Winner: ${r.sprintWinner}`}
+                                style={{
+                                  fontSize: '0.64rem',
+                                  fontWeight: 700,
+                                  background: 'rgba(255, 176, 32, 0.16)',
+                                  color: '#ffc554',
+                                  padding: '0.05rem 0.32rem',
+                                  borderRadius: 3,
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 2,
+                                }}
+                              >
+                                <Zap size={10} /> SPRINT
+                              </span>
+                            )}
+                          </div>
                           <div style={{ fontSize: '0.76rem', color: 'var(--f1-muted)' }}>
                             {r.circuit} ({r.countryCode})
                           </div>
@@ -163,12 +198,7 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
                                   style={{ background: poleColor, width: 7, height: 7 }}
                                 />
                               )}
-                              <div>
-                                <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{r.pole}</div>
-                                <div style={{ fontSize: '0.72rem', color: 'var(--f1-muted)' }}>
-                                  {r.poleTeam}
-                                </div>
-                              </div>
+                              <span style={{ fontWeight: 700, fontSize: '0.84rem' }}>{r.pole}</span>
                             </div>
                           ) : (
                             <span style={{ color: 'var(--f1-muted)' }}>—</span>
@@ -176,35 +206,29 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
                         </td>
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-                            <span
-                              className="player-stripe"
-                              style={{ background: winColor, height: 22 }}
-                            />
+                            <span className="player-stripe" style={{ background: winColor, height: 22 }} />
                             <div>
-                              <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{r.winner}</div>
-                              <div style={{ fontSize: '0.73rem', color: 'var(--f1-muted)' }}>
+                              <div style={{ fontWeight: 700, fontSize: '0.86rem' }}>{r.winner}</div>
+                              <div style={{ fontSize: '0.72rem', color: 'var(--f1-muted)' }}>
                                 {r.winnerTeam}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td>
-                          {r.sprintWinner ? (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                              <Zap size={12} color="#ffb020" />
-                              {sprintColor && (
-                                <span
-                                  className="entity-dot"
-                                  style={{ background: sprintColor, width: 7, height: 7 }}
-                                />
-                              )}
-                              <span style={{ fontWeight: 700, fontSize: '0.82rem' }}>
-                                {r.sprintWinner}
-                              </span>
+                        <td className="tabular" style={{ fontSize: '0.82rem' }}>
+                          {r.fastestPitStop ? (
+                            <div>
+                              <strong style={{ color: '#5cf2a4' }}>{r.fastestPitStop.value}</strong>
+                              <div style={{ fontSize: '0.72rem', color: 'var(--f1-muted)' }}>
+                                {r.fastestPitStop.team}
+                              </div>
                             </div>
                           ) : (
-                            <span style={{ color: '#4c4c60', fontSize: '0.8rem' }}>—</span>
+                            <span style={{ color: '#4c4c60' }}>—</span>
                           )}
+                        </td>
+                        <td style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--f1-text-soft)' }}>
+                          {r.driverOfTheDay ? r.driverOfTheDay.driver : '—'}
                         </td>
                       </tr>
                     );
@@ -215,20 +239,86 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
           </div>
 
           {sprintRounds.length > 0 && (
-            <div style={{ marginTop: '1.25rem', fontSize: '0.82rem', color: 'var(--f1-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div style={{ marginTop: '1.15rem', fontSize: '0.82rem', color: 'var(--f1-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
               <Flag size={13} color="#ffb020" />
               <span>
-                {sprintRounds.length} Sprint weekends held in {season.year} (China, Miami, Canada, Britain, Netherlands, Singapore).
+                {sprintRounds.length} Sprint weekends held in {season.year}. Click any row above to see full weekend details.
               </span>
             </div>
           )}
         </div>
       )}
 
-      {/* === SUBVIEW 2: OFFICIAL WDC & WCC STANDINGS === */}
+      {/* === SUBVIEW 2: UPCOMING 2027 CALENDAR (CET / CEST) === */}
+      {subView === 'upcoming2027' && (
+        <div>
+          <div className="f1-section-header">
+            <h3 className="f1-section-title">2027 FIA Formula 1 Calendar (CET / CEST)</h3>
+            <span style={{ fontSize: '0.82rem', color: 'var(--f1-muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <Clock size={14} color="#5cf2a4" /> Click any 2027 race for full FP1 / Quali / Sprint / Race times in CET
+            </span>
+          </div>
+
+          <div className="f1-card accent-red">
+            <div className="f1-table-wrap">
+              <table className="f1-table">
+                <thead>
+                  <tr>
+                    <th>Rnd</th>
+                    <th>Grand Prix</th>
+                    <th>Circuit</th>
+                    <th>Race Date</th>
+                    <th>Format</th>
+                    <th style={{ textAlign: 'right' }}>Race Start (Norway)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CALENDAR_2027.map((race) => (
+                    <tr
+                      key={race.round}
+                      onClick={() => setSelectedUpcomingRace(race)}
+                    >
+                      <td className="pos-cell tabular">R{race.round}</td>
+                      <td>
+                        <strong style={{ fontSize: '0.92rem' }}>{race.gpName}</strong>
+                        {race.note && (
+                          <div style={{ fontSize: '0.73rem', color: 'var(--f1-muted)' }}>
+                            {race.note}
+                          </div>
+                        )}
+                      </td>
+                      <td style={{ fontSize: '0.84rem', color: 'var(--f1-text-soft)' }}>
+                        {race.circuit} ({race.countryCode})
+                      </td>
+                      <td className="tabular" style={{ whiteSpace: 'nowrap', fontWeight: 600, fontSize: '0.85rem' }}>
+                        {race.raceDate}
+                      </td>
+                      <td>
+                        {race.isSprint ? (
+                          <span className="status-badge status-live">
+                            <Zap size={11} /> Sprint
+                          </span>
+                        ) : (
+                          <span className="status-badge status-pending">Standard</span>
+                        )}
+                      </td>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <span className="pts-pill tabular" style={{ fontSize: '0.84rem', minWidth: 96 }}>
+                          {race.raceStartCet}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* === SUBVIEW 3: OFFICIAL WDC & WCC STANDINGS === */}
       {subView === 'standings' && rc && (
         <div className="standings-grid">
-          {/* WDC */}
           <div className="f1-card accent-red">
             <div style={{ padding: '1rem 1.15rem 0.65rem' }}>
               <h3 className="f1-section-title" style={{ fontSize: '1.05rem' }}>
@@ -279,7 +369,6 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
             </div>
           </div>
 
-          {/* WCC */}
           <div className="f1-card">
             <div style={{ padding: '1rem 1.15rem 0.65rem' }}>
               <h3 className="f1-section-title" style={{ fontSize: '1.05rem' }}>
@@ -326,7 +415,7 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
         </div>
       )}
 
-      {/* === SUBVIEW 3: PREDICTION SOURCES === */}
+      {/* === SUBVIEW 4: PREDICTION SOURCES === */}
       {subView === 'sources' && rc && (
         <div>
           <div className="f1-section-header">
@@ -382,6 +471,21 @@ export const RaceCenterView: React.FC<RaceCenterViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* Race Detail Modal */}
+      <RaceDetailModal
+        year={season.year}
+        completedRace={selectedCompletedRace}
+        upcomingRace={selectedUpcomingRace}
+        onClose={() => {
+          setSelectedCompletedRace(null);
+          setSelectedUpcomingRace(null);
+        }}
+        onJumpToRound={(roundNum) => {
+          const idx = season.rounds.findIndex((r) => r.round === roundNum);
+          if (idx >= 0) onSelectRound(idx);
+        }}
+      />
     </div>
   );
 };
