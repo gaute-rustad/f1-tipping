@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Calendar,
   Clock,
+  Database,
   Flag,
   Gauge,
   Star,
@@ -12,6 +13,10 @@ import {
 } from 'lucide-react';
 import { getEntityTeamColor } from '../data/players';
 import type { RoundActuals, UpcomingRace2027 } from '../types';
+import {
+  fetchFullRaceClassification,
+  type SupabaseRaceResultRow,
+} from '../utils/supabase';
 
 interface RaceDetailModalProps {
   year: number;
@@ -28,6 +33,9 @@ export const RaceDetailModal: React.FC<RaceDetailModalProps> = ({
   onClose,
   onJumpToRound,
 }) => {
+  const [fullResults, setFullResults] = useState<SupabaseRaceResultRow[]>([]);
+  const [loadingResults, setLoadingResults] = useState(false);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -35,6 +43,24 @@ export const RaceDetailModal: React.FC<RaceDetailModalProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
+
+  useEffect(() => {
+    if (!completedRace) {
+      setFullResults([]);
+      return;
+    }
+    let cancelled = false;
+    setLoadingResults(true);
+    fetchFullRaceClassification(year, completedRace.round).then((rows) => {
+      if (!cancelled) {
+        setFullResults(rows);
+        setLoadingResults(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [year, completedRace]);
 
   if (!completedRace && !upcomingRace) return null;
 
@@ -187,8 +213,105 @@ export const RaceDetailModal: React.FC<RaceDetailModalProps> = ({
                 )}
               </div>
 
-              {/* Podium table if available */}
-              {completedRace.podium && completedRace.podium.length > 0 && (
+              {/* Full Race Classification (fetched live from Supabase) */}
+              {loadingResults ? (
+                <div style={{ marginTop: '1.25rem', fontSize: '0.84rem', color: 'var(--f1-muted)' }}>
+                  Loading full race classification from Supabase...
+                </div>
+              ) : fullResults.length > 0 ? (
+                <div style={{ marginTop: '1.35rem' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      marginBottom: '0.65rem',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <h4
+                      style={{
+                        margin: 0,
+                        fontFamily: 'var(--f1-font-display)',
+                        fontSize: '0.88rem',
+                        letterSpacing: '0.07em',
+                        textTransform: 'uppercase',
+                        color: '#ffffff',
+                      }}
+                    >
+                      Full Race Classification ({fullResults.length} Drivers)
+                    </h4>
+                    <span className="status-badge status-decided">
+                      <Database size={11} /> Live from Supabase
+                    </span>
+                  </div>
+                  <div className="f1-card" style={{ borderTopWidth: 3 }}>
+                    <div className="f1-table-wrap">
+                      <table className="f1-table" style={{ fontSize: '0.84rem' }}>
+                        <thead>
+                          <tr>
+                            <th>Pos</th>
+                            <th>Driver</th>
+                            <th>Team</th>
+                            <th style={{ textAlign: 'right' }}>Grid</th>
+                            <th style={{ textAlign: 'right' }}>Laps</th>
+                            <th>Time / Status</th>
+                            <th style={{ textAlign: 'right' }}>Pts</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {fullResults.map((row) => {
+                            const c = getEntityTeamColor(row.team_name) ?? '#8e8ea3';
+                            const isOut = row.position === null;
+                            return (
+                              <tr key={row.id} style={{ cursor: 'default', opacity: isOut ? 0.72 : 1 }}>
+                                <td className="pos-cell tabular" style={{ fontSize: '0.88rem' }}>
+                                  {row.position_text}
+                                </td>
+                                <td>
+                                  <div className="player-cell">
+                                    <span className="player-stripe" style={{ background: c, height: 18 }} />
+                                    <strong>{row.driver_name}</strong>
+                                    {row.fastest_lap && (
+                                      <span
+                                        title="Fastest Lap"
+                                        style={{
+                                          fontSize: '0.62rem',
+                                          fontWeight: 700,
+                                          background: 'rgba(179, 136, 255, 0.22)',
+                                          color: '#d4b8ff',
+                                          padding: '0.05rem 0.3rem',
+                                          borderRadius: 3,
+                                        }}
+                                      >
+                                        FL
+                                      </span>
+                                    )}
+                                  </div>
+                                </td>
+                                <td style={{ color: 'var(--f1-muted)' }}>{row.team_name}</td>
+                                <td className="tabular" style={{ textAlign: 'right', color: 'var(--f1-muted)' }}>
+                                  {row.grid_position ?? '—'}
+                                </td>
+                                <td className="tabular" style={{ textAlign: 'right', color: 'var(--f1-text-soft)' }}>
+                                  {row.laps ?? '—'}
+                                </td>
+                                <td className="tabular" style={{ color: isOut ? '#ff6b66' : 'var(--f1-text-soft)' }}>
+                                  {row.time_or_status}
+                                </td>
+                                <td className="tabular" style={{ textAlign: 'right', fontWeight: 700, color: row.points > 0 ? '#5cf2a4' : 'var(--f1-muted)' }}>
+                                  {row.points > 0 ? row.points : '0'}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              ) : completedRace.podium && completedRace.podium.length > 0 ? (
                 <div style={{ marginTop: '1.25rem' }}>
                   <h4
                     style={{
@@ -227,7 +350,7 @@ export const RaceDetailModal: React.FC<RaceDetailModalProps> = ({
                     </table>
                   </div>
                 </div>
-              )}
+              ) : null}
             </div>
 
             <div className="modal-footer">
