@@ -1495,6 +1495,49 @@ body {
   }
 }
 
+/* === LIVE TELEMETRY STRIP (WEEKEND PICK'EM) === */
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.75rem;
+}
+
+.telemetry-tile {
+  background: #12121c;
+  border: 1px solid var(--f1-border);
+  border-top: 3px solid var(--f1-red);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.telemetry-label {
+  font-family: var(--f1-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--f1-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.telemetry-val {
+  font-family: var(--f1-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.telemetry-sub {
+  font-size: 0.74rem;
+  color: var(--f1-muted);
+}
+
 /* === FOOTER === */
 .f1-footer {
   background: var(--f1-black);

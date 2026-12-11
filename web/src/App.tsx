@@ -10,6 +10,7 @@ import {
   Play,
   Trophy,
   Users,
+  Zap,
 } from 'lucide-react';
 import { SEASONS, SEASON_YEARS } from './data';
 import type { PlayerId } from './types';
@@ -19,8 +20,9 @@ import { PredictionsView } from './components/PredictionsView';
 import { PlayerSheetView } from './components/PlayerSheetView';
 import { PreSeasonView } from './components/PreSeasonView';
 import { RaceCenterView } from './components/RaceCenterView';
+import { WeekendPickemView } from './components/WeekendPickemView';
 
-type Tab = 'standings' | 'predictions' | 'racecenter' | 'sheets' | 'submit2027';
+type Tab = 'standings' | 'predictions' | 'racecenter' | 'sheets' | 'submit2027' | 'pickem';
 
 export function App() {
   const [seasonYear, setSeasonYear] = useState<2024 | 2025 | 2026>(2026);
@@ -86,7 +88,7 @@ export function App() {
     }
   };
 
-  const isPreSeasonTab = activeTab === 'submit2027';
+  const isStandalone2027Tab = activeTab === 'submit2027' || activeTab === 'pickem';
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -101,7 +103,7 @@ export function App() {
           <div className="season-pills">
             <button
               type="button"
-              className={`season-pill ${isPreSeasonTab ? 'active' : ''}`}
+              className={`season-pill ${isStandalone2027Tab ? 'active' : ''}`}
               onClick={() => setActiveTab('submit2027')}
             >
               2027
@@ -111,7 +113,7 @@ export function App() {
               <button
                 key={yr}
                 type="button"
-                className={`season-pill ${!isPreSeasonTab && seasonYear === yr ? 'active' : ''}`}
+                className={`season-pill ${!isStandalone2027Tab && seasonYear === yr ? 'active' : ''}`}
                 onClick={() => handleSelectSeason(yr)}
               >
                 {yr}
@@ -178,12 +180,21 @@ export function App() {
               2027 Entry
               <span className="nav-pill-badge">OPEN</span>
             </button>
+            <button
+              type="button"
+              className={`f1-nav-btn ${activeTab === 'pickem' ? 'active' : ''}`}
+              onClick={() => setActiveTab('pickem')}
+            >
+              <Zap size={15} />
+              Weekend Pick&apos;em
+              <span className="nav-pill-badge" style={{ background: 'rgba(255,176,32,0.22)', color: '#ffc554' }}>LIVE</span>
+            </button>
           </nav>
         </div>
       </header>
 
-      {/* Round Scrubber Hero (hidden on 2027 Pre-Season Entry tab) */}
-      {!isPreSeasonTab && (
+      {/* Round Scrubber Hero (hidden on 2027 standalone tabs) */}
+      {!isStandalone2027Tab && (
         <section className="round-hero">
           <div className="round-hero-inner">
             <div className="round-hero-top">
@@ -311,6 +322,8 @@ export function App() {
         )}
 
         {activeTab === 'submit2027' && <PreSeasonView />}
+
+        {activeTab === 'pickem' && <WeekendPickemView />}
       </main>
 
       {/* Footer */}
